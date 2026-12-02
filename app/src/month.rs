@@ -333,7 +333,9 @@ fn show_overflow_popover(popover: &gtk::Popover, state: &Rc<RefCell<State>>, day
 
     let scroll = gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
+        .propagate_natural_width(true)
         .propagate_natural_height(true)
+        .min_content_width(220)
         .max_content_height(300)
         .child(&list)
         .build();
