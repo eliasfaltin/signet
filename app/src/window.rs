@@ -140,12 +140,14 @@ impl Window {
             .action_name("win.view")
             .action_target(&"week".to_variant())
             .build();
+        week_toggle.update_property(&[gtk::accessible::Property::Label("Week view")]);
         let month_toggle = gtk::ToggleButton::builder()
             .label("Month")
             .tooltip_text("Month View (M / 2)")
             .action_name("win.view")
             .action_target(&"month".to_variant())
             .build();
+        month_toggle.update_property(&[gtk::accessible::Property::Label("Month view")]);
         let view_switcher = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         view_switcher.add_css_class("linked");
         view_switcher.update_property(&[gtk::accessible::Property::Label("Calendar view")]);
@@ -181,6 +183,8 @@ impl Window {
             adw::LengthUnit::Sp,
         ));
         narrow.add_setter(&split, "collapsed", Some(&true.to_value()));
+        narrow.add_setter(&week_toggle, "label", Some(&"W".to_value()));
+        narrow.add_setter(&month_toggle, "label", Some(&"M".to_value()));
         window.add_breakpoint(narrow);
         window.set_content(Some(&split));
 
